@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9ece7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="買い物リスト">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>COMITIA 158｜お買い物リスト</title>
+<style>
+:root{color-scheme:light;--bg:#f4f5f1;--paper:#fff;--ink:#303936;--muted:#7c8781;--line:#e4e8e2;--accent:#758d82;--accent-soft:#e8efea;--warm:#a88c70;--done:#a0aaa3}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.5}button,input,select{font:inherit}button{cursor:pointer} .app{max-width:720px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}header{padding:22px 2px 16px}.eyebrow{font-size:11px;letter-spacing:.13em;color:var(--muted);font-weight:700}.headline{font-size:25px;font-weight:750;letter-spacing:.02em;margin:3px 0 15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:11px 12px}.stat strong{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--muted)}.tabs{display:flex;gap:7px;overflow:auto;padding:5px 0 13px;scrollbar-width:none}.tabs button,.filter button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 15px;white-space:nowrap;color:var(--muted);font-size:13px;font-weight:650}.tabs button.active,.filter button.active{background:var(--accent);border-color:var(--accent);color:white}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin:9px 0;overflow:hidden}.card-top{display:flex;align-items:center;gap:10px;padding:13px}.booth{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.03em}.circle-name{font-size:16px;font-weight:750;margin-top:1px}.author{font-size:12px;color:var(--muted)}.card-main{flex:1;min-width:0}.count{font-size:11px;color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:999px;white-space:nowrap}.expand{border:0;background:transparent;color:var(--muted);font-size:19px;padding:5px 7px}.details{border-top:1px solid var(--line);padding:10px 13px 12px}.item{display:grid;grid-template-columns:24px minmax(0,1fr) auto 28px;align-items:center;gap:7px;padding:7px 0}.item input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}.item-name{min-width:0}.item-price{font-variant-numeric:tabular-nums;font-weight:650;white-space:nowrap}.item.done .item-name,.item.done .item-price{color:#a3aca6;text-decoration:line-through}.icon-btn{border:0;background:transparent;color:#9aa39d;padding:4px}.subtotal{display:flex;justify-content:flex-end;gap:12px;border-top:1px dashed var(--line);padding-top:9px;margin-top:4px;font-size:12px}.subtotal strong{font-size:14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.btn{border:1px solid var(--line);background:white;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:650;color:var(--ink)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.ghost{background:var(--accent-soft);border-color:transparent;color:#50685c}.empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:13px}.toolbar{display:flex;gap:8px;align-items:center;margin:9px 0}.toolbar input,.field input,.field select{width:100%;border:1px solid var(--line);background:white;border-radius:10px;padding:10px 11px;color:var(--ink);min-width:0}.toolbar input{flex:1}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}.modal{position:fixed;inset:0;background:#18221e66;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.sheet{background:var(--bg);border-radius:18px 18px 14px 14px;padding:18px;width:min(100%,520px);max-height:90vh;overflow:auto}.sheet h3{margin:0 0 12px}.sheet-actions{display:flex;gap:8px;margin-top:15px}.sheet-actions>*{flex:1}.summary{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.summary div{background:var(--accent-soft);padding:10px;border-radius:11px}.summary strong{display:block;font-size:17px}.summary span{font-size:11px;color:var(--muted)}.map-note{background:#fff;border:1px dashed #cbd5cd;border-radius:12px;padding:14px;color:var(--muted);font-size:13px}.map-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.map-tile{background:white;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:left}.map-tile strong{display:block;font-size:13px}.map-tile span{font-size:11px;color:var(--muted)}.hidden{display:none!important}footer{font-size:11px;color:var(--muted);text-align:center;padding:24px 4px 6px}.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#303936;color:white;padding:9px 15px;border-radius:99px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="eyebrow">COMITIA 158</div><div class="headline">お買い物リスト</div>
+ <div class="stats">
+  <div class="stat"><strong id="circleCount">2</strong><span>訪問サークル</span></div>
+  <div class="stat"><strong id="itemCount">2</strong><span>購入予定品</span></div>
+  <div class="stat"><strong id="total">¥2,000</strong><span>予定合計</span></div>
+ </div>
+ <div class="summary">
+  <div><strong id="remaining">¥2,000</strong><span>未購入金額</span></div>
+  <div><strong id="purchased">¥0</strong><span>購入済み金額</span></div>
+ </div>
+</header>
+<nav class="tabs" id="hallTabs" aria-label="ホール選択"></nav>
+<div id="listView">
+ <div class="section-head"><h2 id="hallTitle">東1｜サークル一覧</h2><span class="small muted" id="hallCount"></span></div>
+ <div class="toolbar"><input id="search" placeholder="サークル名・作家名・配置番号で検索" aria-label="検索"><button class="btn primary" id="addCircle">＋追加</button></div>
+ <div id="circleList"></div>
+</div>
+<div id="mapView" class="hidden">
+ <div class="section-head"><h2>配置・サークル検索</h2></div>
+ <div class="map-note">公式配置図画像を使わない、軽量な配置番号リストです。実際の隣接関係や位置を表すものではありません。配置番号で探して、サークル詳細を開けます。</div>
+ <div class="toolbar"><input id="mapSearch" placeholder="配置番号・サークル名で検索"></div>
+ <div class="map-list" id="mapList"></div>
+</div>
+<div id="settingsView" class="hidden">
+ <div class="section-head"><h2>データ管理</h2></div>
+ <div class="card" style="padding:14px">
+  <p style="margin-top:0">リストはこの端末のブラウザ内に自動保存されます。通信は不要です。</p>
+  <div class="actions"><button class="btn primary" id="export">バックアップを書き出す</button><button class="btn" id="import">バックアップを読み込む</button><input type="file" id="importFile" accept="application/json" class="hidden"></div>
+  <p class="small muted">機種変更・ブラウザのデータ消去に備えて、バックアップを保存しておくのがおすすめです。</p>
+ </div>
+ <div class="card" style="padding:14px"><strong>使い方</strong><p class="small muted">サークルを追加し、商品名と金額を登録。商品を買ったらチェック。商品はサークルごとに複数追加できます。</p><button class="btn" id="reset">サンプル状態に戻す</button></div>
+</div>
+<div class="tabs" style="padding-top:18px">
+ <button class="active" data-view="list">リスト</button><button data-view="map">配置検索</button><button data-view="settings">設定・保存</button>
+</div>
+<footer>通信なしで使える軽量リスト｜データはこの端末内に保存</footer>
+</div>
+<div class="modal" id="modal"><div class="sheet"><h3 id="modalTitle">サークルを追加</h3><div id="modalBody"></div><div class="sheet-actions"><button class="btn" id="cancelModal">キャンセル</button><button class="btn primary" id="saveModal">保存</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const KEY='comitia158-shopping-v1';
+const halls=['東1','東2','東3','東7'];
+const initial=[
+ {id:'c1',hall:'東1',booth:'I 47 b',name:'人間問屋',author:'壺也',items:[{id:'i1',name:'新刊',price:1000,done:false}]},
+ {id:'c2',hall:'東1',booth:'I 58 a',name:'竜目竜科',author:'山村れぇ',items:[{id:'i2',name:'新刊',price:1000,done:false}]}
+];
+let data=load(),selectedHall='東1',expanded=new Set(),activeView='list',editing=null,formData=null;
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));return Array.isArray(x)?x:structuredClone(initial)}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();toast('保存しました')}
+function yen(n){return '¥'+Number(n||0).toLocaleString('ja-JP')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function totals(){const cs=data.length,items=data.flatMap(c=>c.items),total=items.reduce((a,i)=>a+Number(i.price||0),0),p=items.filter(i=>i.done).reduce((a,i)=>a+Number(i.price||0),0);return{cs,items:items.length,total,p,remaining:total-p}}
+function render(){
+ const t=totals();circleCount.textContent=t.cs;itemCount.textContent=t.items;total.textContent=yen(t.total);purchased.textContent=yen(t.p);remaining.textContent=yen(t.remaining);
+ hallTabs.innerHTML=halls.map(h=>`<button class="${h===selectedHall?'active':''}" data-hall="${h}">${h} <span style="opacity:.75">${data.filter(c=>c.hall===h).length}</span></button>`).join('');
+ hallTabs.querySelectorAll('[data-hall]').forEach(b=>b.onclick=()=>{selectedHall=b.dataset.hall;render()});
+ hallTitle.textContent=selectedHall+'｜サークル一覧';
+ const q=search.value.trim().toLowerCase();
+ const list=data.filter(c=>c.hall===selectedHall).filter(c=>!q||[c.booth,c.name,c.author].join(' ').toLowerCase().includes(q));
+ hallCount.textContent=list.length+'サークル';
+ circleList.innerHTML=list.length?list.map(c=>cardHTML(c)).join(''):'<div class="empty">このホールにはまだ登録がありません。<br>「＋追加」から登録できます。</div>';
+ circleList.querySelectorAll('[data-expand]').forEach(b=>b.onclick=()=>{expanded.has(b.dataset.expand)?expanded.delete(b.dataset.expand):expanded.add(b.dataset.expand);render()});
+ circleList.querySelectorAll('[data-done]').forEach(b=>b.onchange=()=>{const [cid,iid]=b.dataset.done.split('|');const it=data.find(c=>c.id===cid)?.items.find(i=>i.id===iid);if(it){it.done=b.checked;save()}});
+ circleList.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openCircle(b.dataset.edit));
+ circleList.querySelectorAll('[data-add-item]').forEach(b=>b.onclick=()=>openItem(b.dataset.addItem));
+ circleList.querySelectorAll('[data-edit-item]').forEach(b=>b.onclick=()=>{const [cid,iid]=b.dataset.editItem.split('|');openItem(cid,iid)});
+ circleList.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{if(confirm('このサークルを削除しますか？')){data=data.filter(c=>c.id!==b.dataset.delete);save()}});
+ renderMap();
+}
+function cardHTML(c){
+ const open=expanded.has(c.id),subtotal=c.items.reduce((s,i)=>s+Number(i.price||0),0),done=c.items.filter(i=>i.done).length;
+ return `<article class="card"><div class="card-top"><button class="expand" data-expand="${c.id}" aria-label="開閉">${open?'⌄':'›'}</button><div class="card-main" data-expand="${c.id}" style="cursor:pointer"><div class="booth">${esc(c.booth||'配置未入力')} · ${esc(c.hall)}</div><div class="circle-name">${esc(c.name||'名称未入力')}</div><div class="author">${esc(c.author||'作家名未入力')}</div></div><span class="count">${done}/${c.items.length} 購入</span></div>${open?`<div class="details">${c.items.map((i,n)=>`<div class="item ${i.done?'done':''}"><input type="checkbox" data-done="${c.id}|${i.id}" ${i.done?'checked':''} aria-label="購入済み"><div class="item-name">${n+1}. ${esc(i.name)}</div><div class="item-price">${yen(i.price)}</div><button class="icon-btn" data-edit-item="${c.id}|${i.id}" aria-label="商品編集">✎</button></div>`).join('')}<div class="subtotal"><span class="muted">サークル小計</span><strong>${yen(subtotal)}</strong></div><div class="actions"><button class="btn primary" data-add-item="${c.id}">＋商品を追加</button><button class="btn" data-edit="${c.id}">サークル編集</button><button class="btn" data-delete="${c.id}">削除</button></div></div>`:''}</article>`
+}
+function renderMap(){const q=(mapSearch.value||'').toLowerCase();const list=data.filter(c=>c.hall===selectedHall).filter(c=>[c.booth,c.name,c.author].join(' ').toLowerCase().includes(q));mapList.innerHTML=list.length?list.map(c=>`<button class="map-tile" data-map-open="${c.id}"><strong>${esc(c.booth||'配置未入力')}</strong><span>${esc(c.name)}｜${esc(c.author)}</span></button>`).join(''):'<div class="empty">該当するサークルはありません。</div>';mapList.querySelectorAll('[data-map-open]').forEach(b=>b.onclick=()=>{activeView='list';switchView('list');expanded.add(b.dataset.mapOpen);render();document.getElementById(b.dataset.mapOpen)?.scrollIntoView?.({behavior:'smooth'})})}
+function switchView(v){activeView=v;listView.classList.toggle('hidden',v!=='list');mapView.classList.toggle('hidden',v!=='map');settingsView.classList.toggle('hidden',v!=='settings');document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===v));if(v==='map')renderMap()}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+search.oninput=render;mapSearch.oninput=renderMap;
+function openModal(title,body,saveFn){modalTitle.textContent=title;modalBody.innerHTML=body;modal.classList.add('open');modalSaveFn=saveFn}
+let modalSaveFn=()=>{};
+function closeModal(){modal.classList.remove('open')}
+cancelModal.onclick=closeModal;saveModal.onclick=()=>{if(modalSaveFn())closeModal()};
+function openCircle(id){const c=id?data.find(x=>x.id===id):{id:'c'+Date.now(),hall:selectedHall,booth:'',name:'',author:'',items:[]};editing=c.id;openModal(id?'サークルを編集':'サークルを追加',`
+<div class="field"><label>ホール</label><select id="fHall">${halls.map(h=>`<option ${c.hall===h?'selected':''}>${h}</option>`).join('')}</select></div>
+<div class="field"><label>配置番号（例：I 47 b）</label><input id="fBooth" value="${esc(c.booth)}" placeholder="I 47 b"></div>
+<div class="field"><label>サークル名</label><input id="fName" value="${esc(c.name)}" placeholder="サークル名"></div>
+<div class="field"><label>作家名</label><input id="fAuthor" value="${esc(c.author)}" placeholder="作家名"></div>`,()=>{const name=fName.value.trim();if(!name){alert('サークル名を入力してください');return false}const v={...c,hall:fHall.value,booth:fBooth.value.trim(),name,author:fAuthor.value.trim()};if(id)data=data.map(x=>x.id===id?v:x);else data.push(v);selectedHall=v.hall;expanded.add(v.id);save();return true})}
+function openItem(cid,iid){const c=data.find(x=>x.id===cid),old=iid?c.items.find(x=>x.id===iid):{id:'i'+Date.now(),name:'',price:0,done:false};openModal(iid?'商品を編集':'商品を追加',`<div class="field"><label>商品名</label><input id="fItemName" value="${esc(old.name)}" placeholder="新刊・グッズなど"></div><div class="field"><label>金額（円）</label><input id="fPrice" type="number" min="0" step="1" inputmode="numeric" value="${Number(old.price)||0}"></div>${iid?'<button class="btn" id="deleteItem" type="button">この商品を削除</button>':''}`,()=>{const name=fItemName.value.trim();if(!name){alert('商品名を入力してください');return false}const price=Number(fPrice.value);if(!Number.isFinite(price)||price<0){alert('金額を確認してください');return false}const item={...old,name,price};if(iid)c.items=c.items.map(x=>x.id===iid?item:x);else c.items.push(item);save();return true});if(iid)document.getElementById('deleteItem').onclick=()=>{if(confirm('この商品を削除しますか？')){c.items=c.items.filter(x=>x.id!==iid);save();closeModal()}}}
+addCircle.onclick=()=>openCircle();export.onclick=()=>{const blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='comitia158-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
+import.onclick=()=>importFile.click();importFile.onchange=async()=>{const f=importFile.files[0];if(!f)return;try{const x=JSON.parse(await f.text());const arr=Array.isArray(x)?x:x.data;if(!Array.isArray(arr))throw Error();if(confirm('現在のリストをバックアップ内容で置き換えますか？')){data=arr;save();toast('復元しました')}}catch(e){alert('バックアップファイルを読み込めませんでした')}importFile.value=''};
+reset.onclick=()=>{if(confirm('サンプルの2サークルだけに戻します。現在のデータは置き換わります。')){data=structuredClone(initial);expanded.clear();save()}};
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
